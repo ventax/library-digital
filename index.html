@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-    width, initial-scale=1.0">
+    <title>Perpustakaan Digital Edukasi</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+
+<body>
+    <header id="header">
+        <nav>
+            <div class="logo">📚 Perpustakaan Digital</div>
+            <ul id="nav-menu">
+                <li><a href="#hero">Beranda</a></li>
+                <li><a href="#features">Keunggulan</a></li>
+                <li><a href="#books">Buku Populer</a></li>
+                <li><a href="#contact">Kontak</a></li>
+            </ul>
+            <div class="hamburger" id="hamburger">
+                <div></div>
+                <div></div>
+                <div></div>
+            </div>
+        </nav>
+    </header>
+
+    <section id="hero" class="hero">
+        <div class="hero-inner">
+            <div class="hero-text">
+                <h1>Temukan Pengetahuan Tak Terbatas</h1>
+                <p>Akses ribuan buku edukasi secara gratis dan mudah dari mana saja. Jelajahi koleksi kami dan temukan
+                    sumber belajar terbaik untuk kebutuhan Anda.</p>
+
+                <div class="hero-cta-group">
+                    <a href="katalog.html" class="btn-cta">Jelajahi Katalog</a>
+                    <a href="#features" class="btn-cta btn-outline">Lihat Fitur</a>
+                </div>
+
+                <div class="hero-search">
+                    <input type="search" placeholder="Cari judul, penulis, atau kategori...">
+                </div>
+            </div>
+
+            <div class="hero-illustration">
+                <svg class="hero-icon" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <defs>
+                        <linearGradient id="g1" x1="0" x2="1">
+                            <stop offset="0%" stop-color="#ffffff" stop-opacity="0.14" />
+                            <stop offset="100%" stop-color="#ffffff" stop-opacity="0.02" />
+                        </linearGradient>
+                    </defs>
+                    <circle cx="70" cy="30" r="28" fill="url(#g1)" />
+                    <rect x="14" y="60" width="72" height="18" rx="3" fill="url(#g1)" />
+                    <rect x="22" y="64" width="48" height="2" rx="1" fill="rgba(255,255,255,0.06)" />
+                    <rect x="22" y="69" width="34" height="2" rx="1" fill="rgba(255,255,255,0.06)" />
+                </svg>
+            </div>
+        </div>
+    </section>
+
+    <section id="features" class="features">
+        <h2>Keunggulan Perpustakaan Kami</h2>
+        <p class="section-subtitle">Kami menyediakan pengalaman membaca digital terbaik untuk semua kalangan</p>
+        <div class="features-grid">
+            <div class="feature-card">
+                <i class="fas fa-lock-open"></i>
+                <h3>Akses Gratis</h3>
+                <p>Nikmati koleksi lengkap tanpa biaya apapun. Semua buku tersedia untuk semua pengguna tanpa kecuali.
+                </p>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-book"></i>
+                <h3>Ribuan Koleksi</h3>
+                <p>Beragam buku dari berbagai kategori edukasi termasuk sains, teknologi, sejarah, dan banyak lagi.</p>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-mobile-alt"></i>
+                <h3>Multi-Platform</h3>
+                <p>Baca di mana saja, kapan saja. Kompatibel dengan smartphone, tablet, dan komputer Anda.</p>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-brain"></i>
+                <h3>Rekomendasi Pintar</h3>
+                <p>Saran buku berdasarkan preferensi dan riwayat membaca Anda menggunakan AI terkini.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="books" class="popular-books">
+        <h2>Buku Populer</h2>
+        <p class="section-subtitle">Koleksi terpopuler dengan rating tertinggi dari pengguna kami</p>
+        <div class="books-grid">
+            <div class="book-card">
+                <div class="book-cover">
+                    <i class="fas fa-atom"></i>
+                </div>
+                <div class="book-info">
+                    <h4>Dasar-Dasar Fisika</h4>
+                    <p>Penulis: Jane Smith</p>
+                    <div class="book-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                        (450 ulasan)
+                    </div>
+                    <button class="btn-book">Baca Sekarang</button>
+                </div>
+            </div>
+            <div class="book-card">
+                <div class="book-cover">
+                    <i class="fas fa-calculator"></i>
+                </div>
+                <div class="book-info">
+                    <h4>Matematika Dasar</h4>
+                    <p>Penulis: John Doe</p>
+                    <div class="book-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        (520 ulasan)
+                    </div>
+                    <button class="btn-book">Baca Sekarang</button>
+                </div>
+            </div>
+            <div class="book-card">
+                <div class="book-cover">
+                    <i class="fas fa-book-open"></i>
+                </div>
+                <div class="book-info">
+                    <h4>Sejarah Dunia</h4>
+                    <p>Penulis: Emily Johnson</p>
+                    <div class="book-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                        (380 ulasan)
+                    </div>
+                    <button class="btn-book">Baca Sekarang</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats">
+        <div class="stats-container">
+            <div class="stat-card">
+                <div class="stat-number">50K+</div>
+                <div class="stat-label">Pengguna Aktif</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">10K+</div>
+                <div class="stat-label">Koleksi Buku</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">1M+</div>
+                <div class="stat-label">Bacaan Selesai</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">24/7</div>
+                <div class="stat-label">Akses Tanpa Henti</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials">
+        <h2>Apa Kata Pengguna Kami</h2>
+        <div class="testimonials-grid">
+            <div class="testimonial-card">
+                <div class="testimonial-rating">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                </div>
+                <p class="testimonial-text">"Platform ini benar-benar mengubah cara saya belajar. Akses ke ribuan buku
+                    gratis sangat membantu untuk pengembangan diri saya."</p>
+                <div class="testimonial-author">Siti Rahma</div>
+                <div class="testimonial-role">Mahasiswa, Universitas Indonesia</div>
+            </div>
+            <div class="testimonial-card">
+                <div class="testimonial-rating">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                </div>
+                <p class="testimonial-text">"Antarmuka yang sangat intuitif dan mudah digunakan. Saya dapat menemukan
+                    buku yang saya cari dalam hitungan detik."</p>
+                <div class="testimonial-author">Ahmad Wijaya</div>
+                <div class="testimonial-role">Pendidik, Jakarta</div>
+            </div>
+            <div class="testimonial-card">
+                <div class="testimonial-rating">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                </div>
+                <p class="testimonial-text">"Koleksi bukunya sangat lengkap dan berkualitas. Ini adalah investasi
+                    terbaik untuk pendidikan anak-anak saya."</p>
+                <div class="testimonial-author">Ibu Dewi Lestari</div>
+                <div class="testimonial-role">Ibu Rumah Tangga, Bandung</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter Section -->
+    <section class="newsletter">
+        <h2>Berlangganan Newsletter Kami</h2>
+        <p>Dapatkan update terbaru tentang buku baru, promo eksklusif, dan tips membaca langsung ke email Anda.</p>
+        <form class="newsletter-form" onsubmit="handleNewsletterSubmit(event)">
+            <input type="email" placeholder="Masukkan email Anda..." required>
+            <button type="submit" class="newsletter-btn">Berlangganan</button>
+        </form>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Tentang Kami</h3>
+                <p>Perpustakaan Digital Edukasi adalah platform pembelajaran digital terpadu yang menyediakan akses
+                    gratis ke ribuan buku berkualitas untuk semua kalangan.</p>
+                <div class="social-links">
+                    <a href="#" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" title="Twitter"><i class="fab fa-twitter"></i></a>
+                    <a href="#" title="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h3>Navigasi</h3>
+                <ul>
+                    <li><a href="#hero">Beranda</a></li>
+                    <li><a href="katalog.html">Katalog Buku</a></li>
+                    <li><a href="#features">Fitur</a></li>
+                    <li><a href="#testimonials">Testimoni</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Kategori</h3>
+                <ul>
+                    <li><a href="#">Sains & Teknologi</a></li>
+                    <li><a href="#">Bisnis & Keuangan</a></li>
+                    <li><a href="#">Sejarah & Budaya</a></li>
+                    <li><a href="#">Pengembangan Diri</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Kontak</h3>
+                <ul>
+                    <li><a href="mailto:info@perpustakaandigital.id">Email: info@perpustakaandigital.id</a></li>
+                    <li><a href="tel:+6212345678">Telepon: +62 123-456-78</a></li>
+                    <li><a href="#">Alamat: Jl. Pendidikan No. 123, Jakarta</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Perpustakaan Digital Edukasi. Semua Hak Dilindungi. | <a href="#">Kebijakan Privasi</a> | <a
+                    href="#">Syarat & Ketentuan</a></p>
+        </div>
+    </footer>
+
+    <!-- Page overlay used to animate transition before navigation -->
+    <div id="pageOverlay" class="page-overlay" aria-hidden="true" style="display:none">
+        <div>Memuat katalog...</div>
+    </div>
+
+
+</body>
+
+</html>

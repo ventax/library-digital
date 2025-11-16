@@ -1,0 +1,594 @@
+!
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Katalog Buku - Perpustakaan Digital</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #003366;
+            --accent: #4CAF50;
+            --light: #FFFFFF;
+            --shadow: rgba(0, 0, 0, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--primary);
+            line-height: 1.6;
+            background-color: var(--light);
+        }
+
+        header {
+            background-color: var(--light);
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px var(--shadow);
+            transition: box-shadow 0.3s ease;
+        }
+
+        header.scrolled {
+            box-shadow: 0 4px 20px var(--shadow);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .logo:hover {
+            color: var(--accent);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 2rem;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 400;
+            padding: 0.5rem 0;
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        nav a:hover {
+            color: var(--accent);
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--accent);
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+        }
+
+        .hamburger div {
+            width: 25px;
+            height: 3px;
+            background-color: var(--primary);
+            margin: 3px 0;
+            transition: 0.3s;
+        }
+
+        .page-header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+            color: var(--light);
+            padding: 3rem 2rem;
+            text-align: center;
+            margin-top: 1rem;
+        }
+
+        .page-header h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .page-header p {
+            font-size: 1.1rem;
+            font-weight: 300;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .filters {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .search-box {
+            flex: 1;
+            min-width: 250px;
+            position: relative;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            border: 2px solid #ddd;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-family: 'Poppins', sans-serif;
+            transition: border-color 0.3s ease;
+        }
+
+        .search-box input:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+
+        .search-box i {
+            position: absolute;
+            right: 1.2rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #999;
+        }
+
+        .filter-select {
+            padding: 0.8rem 1rem;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--light);
+            cursor: pointer;
+            transition: border-color 0.3s ease;
+        }
+
+        .filter-select:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+
+        .catalog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .book-item {
+            background-color: var(--light);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px var(--shadow);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+        }
+
+        .book-item:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 8px 25px var(--shadow);
+        }
+
+        .book-cover {
+            width: 100%;
+            height: 250px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: var(--light);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .book-cover::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.1);
+        }
+
+        .book-cover i {
+            z-index: 1;
+        }
+
+        .book-info {
+            padding: 1.5rem;
+        }
+
+        .book-info h3 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--primary);
+        }
+
+        .book-author {
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 0.8rem;
+        }
+
+        .book-category {
+            display: inline-block;
+            background-color: #E8F5E9;
+            color: var(--accent);
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            margin-bottom: 1rem;
+        }
+
+        .book-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .btn-small {
+            flex: 1;
+            padding: 0.6rem;
+            border: none;
+            border-radius: 5px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .btn-read {
+            background-color: var(--accent);
+            color: var(--light);
+        }
+
+        .btn-read:hover {
+            background-color: #45a049;
+            transform: scale(1.05);
+        }
+
+        .btn-favorite {
+            background-color: #FFE0B2;
+            color: #E65100;
+            border: 1px solid #FFB74D;
+        }
+
+        .btn-favorite:hover {
+            background-color: #FFB74D;
+        }
+
+        .pagination {
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-top: 3rem;
+        }
+
+        .pagination a,
+        .pagination span {
+            padding: 0.7rem 1rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            text-decoration: none;
+            color: var(--primary);
+            transition: all 0.3s ease;
+        }
+
+        .pagination a:hover {
+            background-color: var(--accent);
+            color: var(--light);
+            border-color: var(--accent);
+        }
+
+        .pagination .active {
+            background-color: var(--accent);
+            color: var(--light);
+            border-color: var(--accent);
+        }
+
+        footer {
+            background-color: var(--primary);
+            color: var(--light);
+            text-align: center;
+            padding: 2rem;
+            margin-top: 4rem;
+        }
+
+        footer a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 768px) {
+            nav ul {
+                display: none;
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 250px;
+                height: 100vh;
+                background-color: var(--light);
+                flex-direction: column;
+                padding: 2rem;
+                box-shadow: -2px 0 10px var(--shadow);
+                transition: right 0.3s ease;
+                z-index: 101;
+            }
+
+            nav ul.active {
+                right: 0;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            .page-header h1 {
+                font-size: 1.8rem;
+            }
+
+            .filters {
+                flex-direction: column;
+            }
+
+            .search-box {
+                min-width: 100%;
+            }
+
+            .catalog-grid {
+                grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header id="header">
+        <nav>
+            <a href="index.html" class="logo">📚 Perpustakaan Digital</a>
+            <ul id="nav-menu">
+                <li><a href="index.html">Beranda</a></li>
+                <li><a href="katalog.html">Katalog</a></li>
+                <li><a href="index.html#features">Keunggulan</a></li>
+                <li><a href="index.html#books">Populer</a></li>
+                <li><a href="index.html#contact">Kontak</a></li>
+            </ul>
+            <div class="hamburger" id="hamburger">
+                <div></div>
+                <div></div>
+                <div></div>
+            </div>
+        </nav>
+    </header>
+
+    <section class="page-header">
+        <h1>Katalog Buku</h1>
+        <p>Jelajahi koleksi lengkap buku edukasi kami</p>
+    </section>
+
+    <div class="container">
+        <div class="filters">
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="Cari judul atau penulis...">
+                <i class="fas fa-search"></i>
+            </div>
+            <select class="filter-select" id="categoryFilter">
+                <option value="">Semua Kategori</option>
+                <option value="Sains">Sains</option>
+                <option value="Matematika">Matematika</option>
+                <option value="Sejarah">Sejarah</option>
+                <option value="Bahasa">Bahasa</option>
+                <option value="Seni">Seni</option>
+                <option value="Teknologi">Teknologi</option>
+            </select>
+            <select class="filter-select" id="sortFilter">
+                <option value="terbaru">Terbaru</option>
+                <option value="populer">Paling Populer</option>
+                <option value="a-z">A - Z</option>
+            </select>
+        </div>
+
+        <div class="catalog-grid" id="catalogGrid">
+            <!-- Buku akan dimuat di sini -->
+        </div>
+
+        <div class="pagination" id="pagination">
+            <!-- Paginasi akan dimuat di sini -->
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2024 Perpustakaan Digital Edukasi. Semua Hak Dilindungi.</p>
+        <p><a href="index.html">Kembali ke Beranda</a></p>
+    </footer>
+
+    <script>
+        // Data Buku Sample
+        const books = [
+            { id: 1, title: "Dasar-Dasar Fisika", author: "Jane Smith", category: "Sains", icon: "fa-atom", views: 1500 },
+            { id: 2, title: "Matematika Dasar", author: "John Doe", category: "Matematika", icon: "fa-calculator", views: 2000 },
+            { id: 3, title: "Sejarah Dunia", author: "Emily Johnson", category: "Sejarah", icon: "fa-book-open", views: 1200 },
+            { id: 4, title: "Biologi Sel", author: "Michael Brown", category: "Sains", icon: "fa-dna", views: 800 },
+            { id: 5, title: "Aljabar Linear", author: "Sarah Wilson", category: "Matematika", icon: "fa-calculator", views: 950 },
+            { id: 6, title: "Revolusi Perancis", author: "David Lee", category: "Sejarah", icon: "fa-book-open", views: 1100 },
+            { id: 7, title: "Kimia Organik", author: "Lisa Anderson", category: "Sains", icon: "fa-flask", views: 750 },
+            { id: 8, title: "Geometri Ruang", author: "Robert Taylor", category: "Matematika", icon: "fa-cube", views: 620 },
+            { id: 9, title: "Era Medieval", author: "Jennifer White", category: "Sejarah", icon: "fa-scroll", views: 890 },
+            { id: 10, title: "Fisika Kuantum", author: "Chris Martin", category: "Sains", icon: "fa-waveform-lines", views: 1350 },
+            { id: 11, title: "Trigonometri", author: "Amanda Clark", category: "Matematika", icon: "fa-wave-sine", views: 680 },
+            { id: 12, title: "Peradaban Kuno", author: "Mark Harris", category: "Sejarah", icon: "fa-gopuram", views: 1050 }
+        ];
+
+        const itemsPerPage = 9;
+        let currentPage = 1;
+        let filteredBooks = [...books];
+
+        // Render Katalog
+        function renderCatalog() {
+            const startIndex = (currentPage - 1) * itemsPerPage;
+            const endIndex = startIndex + itemsPerPage;
+            const booksToShow = filteredBooks.slice(startIndex, endIndex);
+
+            const catalogGrid = document.getElementById('catalogGrid');
+            catalogGrid.innerHTML = '';
+
+            if (booksToShow.length === 0) {
+                catalogGrid.innerHTML = '<p style="grid-column: 1/-1; text-align: center; padding: 2rem;">Tidak ada buku yang ditemukan</p>';
+                return;
+            }
+
+            booksToShow.forEach(book => {
+                const bookElement = document.createElement('div');
+                bookElement.className = 'book-item';
+                bookElement.innerHTML = `
+                    <div class="book-cover">
+                        <i class="fas ${book.icon}"></i>
+                    </div>
+                    <div class="book-info">
+                        <h3>${book.title}</h3>
+                        <p class="book-author">Penulis: ${book.author}</p>
+                        <span class="book-category">${book.category}</span>
+                        <div class="book-actions">
+                            <button class="btn-small btn-read">
+                                <i class="fas fa-book"></i> Baca
+                            </button>
+                            <button class="btn-small btn-favorite">
+                                <i class="fas fa-heart"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+                catalogGrid.appendChild(bookElement);
+            });
+
+            renderPagination();
+        }
+
+        // Render Pagination
+        function renderPagination() {
+            const totalPages = Math.ceil(filteredBooks.length / itemsPerPage);
+            const pagination = document.getElementById('pagination');
+            pagination.innerHTML = '';
+
+            for (let i = 1; i <= totalPages; i++) {
+                const pageLink = document.createElement('a');
+                pageLink.textContent = i;
+                if (i === currentPage) {
+                    pageLink.className = 'active';
+                }
+                pageLink.addEventListener('click', () => {
+                    currentPage = i;
+                    renderCatalog();
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                });
+                pagination.appendChild(pageLink);
+            }
+        }
+
+        // Filter dan Search
+        function applyFilters() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            const category = document.getElementById('categoryFilter').value;
+            const sortOption = document.getElementById('sortFilter').value;
+
+            filteredBooks = books.filter(book => {
+                const matchesSearch = book.title.toLowerCase().includes(searchTerm) ||
+                    book.author.toLowerCase().includes(searchTerm);
+                const matchesCategory = category === '' || book.category === category;
+                return matchesSearch && matchesCategory;
+            });
+
+            // Sorting
+            if (sortOption === 'a-z') {
+                filteredBooks.sort((a, b) => a.title.localeCompare(b.title));
+            } else if (sortOption === 'populer') {
+                filteredBooks.sort((a, b) => b.views - a.views);
+            }
+
+            currentPage = 1;
+            renderCatalog();
+        }
+
+        document.getElementById('searchInput').addEventListener('input', applyFilters);
+        document.getElementById('categoryFilter').addEventListener('change', applyFilters);
+        document.getElementById('sortFilter').addEventListener('change', applyFilters);
+
+        // Sticky header effect
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('header');
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // Hamburger menu toggle
+        const hamburger = document.getElementById('hamburger');
+        const navMenu = document.getElementById('nav-menu');
+        hamburger.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+        });
+
+        // Close menu when link is clicked
+        navMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('active');
+            });
+        });
+
+        // Initial render
+        renderCatalog();
+    </script>
+</body>
+
+</html>
